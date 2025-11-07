@@ -2,6 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 import instance from "../../api";
 
 const initialState = {
+    query: {
+        city: '',
+        type: 'current',
+    },
     loading: true,
     error: {
         status: false,
@@ -28,8 +32,12 @@ const initialState = {
         saveData:(state, action) =>{
             state.current = action.payload;
         },
+        saveQuery: (state, action) => {
+            state.query = { ...action.payload };
+        },
         catchError:(state, action) =>{
             state.error.status = true;
+            state.loading = false;
             state.error.message = action.payload;
             state.current = null;
         },
@@ -47,9 +55,11 @@ const initialState = {
   //il payload si usa ogni volta che il reducer deve ricevere dei dati esterni
   // quando vogliamo aggiornare lo stato sulla base di un dato variabile esterno
 
-  const {startLoading, stopLoading, saveData, catchError,cleanError,checkRateLimit} = apiSlice.actions;
+  const {startLoading, stopLoading, saveData, saveQuery,catchError,cleanError,checkRateLimit} = apiSlice.actions;
 
   const {reducer} = apiSlice;
+
+  export {catchError, cleanError, saveQuery};
 
   /* export const fetchData = (path,params) => async(dispatch) => { // path è la rotta dell'API, params sono i parametri di query
       //console.log("Chiamata fetchData", new Date());
