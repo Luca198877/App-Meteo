@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from "react";
-import instance from "../api";
+
 import Section from "./section.jsx";
 import {useDispatch, useSelector} from 'react-redux';
 import {catchError, fetchData, saveQuery} from '../redux/reducers/api.reducer.jsx';
@@ -7,7 +7,7 @@ import {catchError, fetchData, saveQuery} from '../redux/reducers/api.reducer.js
 
 const HomeBody = () => {
    
-   const {current, loading, error,query} = useSelector((state) => state.api);
+   const {forecast, loading, error,query} = useSelector((state) => state.api);
    const dispatch = useDispatch(); 
 
    const [weatherData, setWeatherData] = useState(false);
@@ -23,17 +23,21 @@ const HomeBody = () => {
    }) */
 
   const fetchCities = useCallback(() => {
-    dispatch(fetchData('current', { city: 'Rome' }));
+    dispatch(saveQuery({
+    city: 'Roma',
+    type: 'daily'
+  }));
+    dispatch(fetchData('/forecast/daily', { city:'Roma',country:'IT' }) );
     // saveQuery({ city: 'Rome' });
-  }, [dispatch,]);
+  }, [dispatch]);
 
   const searchCity = useCallback(() => {
       if(searchInput && searchInput.length > 0 && searchInput.trim() !== ''){
       dispatch(saveQuery({ 
         city: searchInput.trim(),
-        type: 'current',
+        type: 'daily',
       }));
-      dispatch(fetchData('current', { city: searchInput.trim() }) );
+      dispatch(fetchData('/forecast/daily', { city: searchInput.trim(),country:'IT' }) );
     }
     else {
       dispatch(catchError(['Inserisci il nome di una città valida.']));
@@ -56,7 +60,7 @@ const HomeBody = () => {
        setWeatherData(true);
      }
    }, [current, loading]); */
-   useEffect(() => {
+   /* useEffect(() => {
    console.log('🔄 Effect - current:', current, 'loading:', loading);
    
    // ⚠️ IMPORTANTE: verifica che current.data esista E non sia vuoto
@@ -68,6 +72,14 @@ const HomeBody = () => {
       setWeatherData(false); // 👈 AGGIUNGI QUESTO per resettare
    }
 }, [current, loading]);
+ */
+useEffect(() => {
+  if (forecast && Array.isArray(forecast) && forecast.length > 0 && !loading) {
+    setWeatherData(true);
+  } else {
+    setWeatherData(false);
+  }
+}, [forecast, loading]);
 
 
     return(
@@ -132,7 +144,7 @@ const HomeBody = () => {
         {Array.isArray(error.message) ? error.message.join(', ') : error.message}
       </div>
     </div>
-  ) : loading || !weatherData || !current?.data?.[0] ? (
+  ) : loading || !weatherData  ? (
     // 2. Se c’è loading (ma NON errore!), mostra loader
     <div className="text-center py-5">
       <div className="spinner-border text-primary" role="status">
@@ -142,14 +154,19 @@ const HomeBody = () => {
     </div>
   ) : (
     // 3. Altrimenti mostra i dati meteo
-    <Section
-      city_name={current.data[0].city_name}
-      datetime={current.data[0].datetime}
-      app_temp={current.data[0].app_temp}
-      sunrise={current.data[0].sunrise}
-      sunset={current.data[0].sunset}
-      weather={current.data[0].weather}
-    />
+    forecast.map((day, idx) => (
+      <Section
+        key={day.valid_date || idx}
+        city_name={query.city}
+        datetime={day.valid_date} // oppure day.datetime
+        app_temp={day.app_max_temp}
+        app_max_temp={day.app_max_temp}
+        min_temp={day.min_temp}
+        sunrise={day.sunrise_ts}
+        sunset={day.sunset_ts}
+        weather={day.weather}
+      />
+    ))
   )}
 </div>
 

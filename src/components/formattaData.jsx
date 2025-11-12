@@ -1,4 +1,3 @@
-
 function FormattaData(datetime) {
     console.log("Valore ricevuto:", datetime, "Tipo:", typeof datetime);
     
@@ -16,19 +15,22 @@ function FormattaData(datetime) {
         if (isNaN(dataObj.getTime())) {
             return "Data non valida";
         }
-        return dataObj.toLocaleDateString('it-IT') + ' ' + dataObj.toLocaleTimeString('it-IT', {hour: '2-digit', minute:'2-digit'});
+        const weekday = dataObj.toLocaleDateString('it-IT', { weekday: 'long' });
+        const dateOnly = dataObj.toLocaleDateString('it-IT');
+        return `${weekday.charAt(0).toUpperCase() + weekday.slice(1)} ${dateOnly}`;
     }
 
-    // Caso orario semplice "HH:mm"
+    // Caso orario semplice "HH:mm" — non è possibile ricavare il giorno senza la data
     if (/^\d{2}:\d{2}$/.test(datetime)) {
-        console.log("Riconosciuto come orario HH:mm");
-        return datetime;
+        return 'Giorno non disponibile';
     }
 
-    // Caso data ISO
+    // Caso data ISO o altro formato con data
     const dataObj = new Date(datetime);
     if (!isNaN(dataObj.getTime())) {
-        return dataObj.toLocaleDateString('it-IT') + ' ' + dataObj.toLocaleTimeString('it-IT', {hour: '2-digit', minute:'2-digit'});
+        const weekday = dataObj.toLocaleDateString('it-IT', { weekday: 'long' });
+        const dateOnly = dataObj.toLocaleDateString('it-IT');
+        return `${weekday.charAt(0).toUpperCase() + weekday.slice(1)} ${dateOnly}`;
     }
 
     console.log("Nessun caso riconosciuto");
@@ -36,5 +38,3 @@ function FormattaData(datetime) {
 }
 
 export default FormattaData;
-
-
