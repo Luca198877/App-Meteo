@@ -162,8 +162,7 @@ useEffect(() => {
         app_temp={day.app_max_temp}
         app_max_temp={day.app_max_temp}
         min_temp={day.min_temp}
-        sunrise={day.sunrise_ts}
-        sunset={day.sunset_ts}
+        
         weather={day.weather}
       />
     ))

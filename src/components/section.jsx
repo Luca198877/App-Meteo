@@ -1,61 +1,57 @@
-import React  from "react";
+import React,{useState}  from "react";
 import FormattaData from "./formattaData.jsx";
 
 
-const Section = ({ city_name,datetime,  app_max_temp,min_temp,  weather, }) => {
 
-
+const Section = ({ city_name, datetime, app_max_temp, min_temp, weather }) => {
     // URL dell'icona Weatherbit
-    const iconUrl = weather?.icon 
+    const iconUrl = weather?.icon
         ? `https://www.weatherbit.io/static/img/icons/${weather.icon}.png`
         : null;
 
+    const [hover, setHover] = useState(false);
+
     return (
-        <section className="container mt-1 position-relative" style={{paddingBottom: "100px"}} >
+        <section className="container mt-1 position-relative" style={{paddingBottom: "30px"}}>
             <div className="card shadow-sm">
-                <div className="card-body">
-                    <div className="text-center mb-4">
-                        <h2 className="card-title">{city_name || 'Città sconosciuta'}</h2>
-                        <h3>{FormattaData(datetime)}</h3>
-                        {/* Icona meteo */}
-                        {/* {iconUrl && (
-                            <div className="my-3">
-                                <img 
-                                    src={iconUrl} 
-                                    alt={weather.description || 'Weather icon'} 
-                                    style={{ width: '100px', height: '100px' }}
-                                />
-                                <p className="text-muted mt-2">{weather.description}</p>
-                            </div>
-                        )} */}
-                    </div>
-                    
-                    <div className="row text-center">
-                        { <div className="col-12 col-md-4 mb-3">
-                           {iconUrl && (
-                            <div className="p-3 bg-light rounded">
-                                <img 
-                                    src={iconUrl} 
-                                    alt={weather.description || 'Weather icon'} 
-                                    style={{ width: '60px', height: '60px' }}
-                                />
-                                <p className="text-muted mb-0">{weather.description}</p>
-                            </div>
-                        )}
-                        </div> }
-                        
-                        <div className="col-12 col-md-4 mb-3">
-                            <div className="p-3 bg-light rounded">
-                                <h5 className="text-muted mb-2">🌅 Temperatura Massima</h5>
-                                <p className="h5 mb-0">{app_max_temp ? `${app_max_temp}°C` : 'N/A'}</p>
-                            </div>
+                <div className="card-body" style={{
+                    background: hover ? 'lightblue' : '#f8f9fa',
+                }}
+                onMouseEnter={() => setHover(true)}
+                onMouseLeave={() => setHover(false)}
+                >
+                    {/* Inline layout: tutti in linea */}
+                    <div className="d-flex flex-column gap-2 flex-md-row align-items-center justify-content-between" style={{flexWrap: "wrap"}}>
+                        {/* Nome città */}
+                        <div className="px-2 fw-bold text-center bg-light" style={{ minWidth: "120px" }}>
+                            {city_name || 'Città sconosciuta'}
                         </div>
-                        
-                        <div className="col-12 col-md-4 mb-3">
-                            <div className="p-3 bg-light rounded">
-                                <h5 className="text-muted mb-2">🌇 Temperatura Minima</h5>
-                                <p className="h5 mb-0">{min_temp ? `${min_temp}°C` : 'N/A'}</p>
-                            </div>
+                        {/* Giorno e data */}
+                        <div className="px-2 bg-light" style={{ minWidth: "180px" }}>
+                            {FormattaData(datetime)}
+                        </div>
+                        {/* Icona + descrizione */}
+                        <div className="d-flex flex-column align-items-center px-2 bg-light" style={{ minWidth: "100px" }}>
+                            {iconUrl && (
+                                <img
+                                    src={iconUrl}
+                                    alt={weather.description || 'Weather icon'}
+                                    style={{ width: '40px', height: '40px' }}
+                                />
+                            )}
+                            <span className="text-muted" style={{ fontSize: "13px" }}>
+                                {weather?.description || "—"}
+                            </span>
+                        </div>
+                        {/* Temperatura Massima */}
+                        <div className="px-2 d-flex flex-column align-items-center bg-light" style={{ minWidth: "110px" }}>
+                            <span className="text-muted" style={{ fontSize: "13px" }}> Max</span>
+                            <span className="h5 mb-0">{app_max_temp ? `${app_max_temp}°C` : 'N/A'}</span>
+                        </div>
+                        {/* Temperatura Minima */}
+                        <div className="px-2 d-flex flex-column align-items-center bg-light" style={{ minWidth: "110px" }}>
+                            <span className="text-muted" style={{ fontSize: "13px" }}> Min</span> 
+                            <span className="h5 mb-0">{min_temp ? `${min_temp}°C` : 'N/A'}</span>
                         </div>
                     </div>
                 </div>
@@ -63,6 +59,9 @@ const Section = ({ city_name,datetime,  app_max_temp,min_temp,  weather, }) => {
         </section>
     );
 };
+
+
+
 
 
 export default Section;
