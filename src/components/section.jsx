@@ -27,7 +27,7 @@ const Section = ({ city_name, datetime, app_max_temp, min_temp, weather }) => {
                             {city_name || 'Città sconosciuta'}
                         </div>
                         {/* Giorno e data */}
-                        <div className="px-2 bg-light rounded-3" style={{ minWidth: "180px" }}>
+                        <div className="px-2 bg-light rounded-3 text-center" style={{ minWidth: "180px" }}>
                             {FormattaData(datetime)}
                         </div>
                         {/* Icona + descrizione */}
